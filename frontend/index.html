@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multimodal Deepfake Detector</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Research-grade multimodal deepfake detection analyzing visual, temporal, rPPG, and audio artifacts.">
+</head>
+<body>
+    <div class="background-accents">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Deepfake Detector</h1>
+            <p>Multimodal analysis of visual, temporal, physiological (rPPG), and audio synthesis artifacts.</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-zone" id="drop-zone">
+                <input type="file" id="file-input" accept="video/mp4,video/avi,video/quicktime" hidden>
+                <div class="upload-content">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                    </svg>
+                    <p class="highlight-text">Drag & drop a video</p>
+                    <p class="sub-text">or click to browse (.mp4, .avi)</p>
+                </div>
+            </div>
+            
+            <div class="preview-container" id="preview-container" style="display: none;">
+                <video id="video-preview" controls></video>
+                <button class="btn btn-primary" id="analyze-btn">Analyze Video</button>
+            </div>
+        </div>
+
+        <div class="status-section" id="status-section" style="display: none;">
+            <div class="progress-container">
+                <div class="progress-bar-glow"></div>
+                <div class="progress-bar" id="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            <p id="status-text">Extracting multimodal features...</p>
+        </div>
+
+        <div class="result-section" id="result-section" style="display: none;">
+            <div class="result-card" id="result-card">
+                <div class="score-ring-container">
+                    <svg class="score-ring" viewBox="0 0 36 36">
+                        <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="ring-fill" id="ring-fill" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="score-text">
+                        <span id="confidence-val">0</span>%
+                    </div>
+                </div>
+                
+                <div class="verdict-container">
+                    <h2 id="final-verdict">Result</h2>
+                    <p id="result-details">The model predicts this video is <span id="pred-span"></span>.</p>
+                </div>
+            </div>
+
+            <div class="signal-visualization">
+                <h3>Physiological rPPG Trace (Simulated)</h3>
+                <div class="wave-container">
+                    <canvas id="rppg-canvas"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
